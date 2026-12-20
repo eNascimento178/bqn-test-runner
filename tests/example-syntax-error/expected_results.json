@@ -1,5 +1,5 @@
 {
-  "version": 1,
-  "status": "fail",
-  "message": "TODO: replace with correct output"
+  "version": 2,
+  "status": "error",
+  "message": "Error: Unmatched bracket\nexample_syntax_error.bqn:1:\n  Leap_year ⇐ {≠´ 0 = 4‿100‿400 | 𝕩\n              ^\nexample_syntax_error_test.bqn:2:\n  ⟨Leap_year⟩ ← •Import \"example_syntax_error.bqn\"\n                ^^^^^^^"
 }

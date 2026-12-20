@@ -1,0 +1,60 @@
+{
+  "version": 2,
+  "status": "pass",
+  "tests": [
+    {
+      "name": "year not divisible by 4 in common year",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Leap_year 2015}",
+      "output": "year: 2015"
+    },
+    {
+      "name": "year divisible by 2, not divisible by 4 in common year",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Leap_year 1970}",
+      "output": "year: 1970"
+    },
+    {
+      "name": "year divisible by 4, not divisible by 100 in leap year",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Leap_year 1996}",
+      "output": "year: 1996\n⟨ 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 1\n\nOutput was truncated. Please limit to 500 chars"
+    },
+    {
+      "name": "year divisible by 4 and 5 is still a leap year",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Leap_year 1960}",
+      "output": "year: 1960"
+    },
+    {
+      "name": "year divisible by 100, not divisible by 400 in common year",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Leap_year 2100}",
+      "output": "year: 2100"
+    },
+    {
+      "name": "year divisible by 100 but not by 3 is still not a leap year",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Leap_year 1900}",
+      "output": "year: 1900"
+    },
+    {
+      "name": "year divisible by 400 is leap year",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Leap_year 2000}",
+      "output": "year: 2000"
+    },
+    {
+      "name": "year divisible by 400 but not by 125 is still a leap year",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Leap_year 2400}",
+      "output": "year: 2400"
+    },
+    {
+      "name": "year divisible by 200, not divisible by 400 in common year",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Leap_year 1800}",
+      "output": "year: 1800"
+    }
+  ]
+}

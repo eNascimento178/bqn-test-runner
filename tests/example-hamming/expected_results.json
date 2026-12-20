@@ -1,0 +1,51 @@
+{
+  "version": 2,
+  "status": "pass",
+  "tests": [
+    {
+      "name": "empty strands",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 0 assert.ShouldEqual \"\" Distance \"\"}"
+    },
+    {
+      "name": "single letter identical strands",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 0 assert.ShouldEqual \"A\" Distance \"A\"}"
+    },
+    {
+      "name": "single letter different strands",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 1 assert.ShouldEqual \"G\" Distance \"T\"}"
+    },
+    {
+      "name": "long identical strands",
+      "status": "pass",
+      "test_code": "args ⇐ {strand1 ⇐ \"GGACTGAAATCTG\", strand2 ⇐ \"GGACTGAAATCTG\"}\nTest ⇐ {𝕊 ·: 0 assert.ShouldEqual args.strand1 Distance args.strand2}"
+    },
+    {
+      "name": "long different strands",
+      "status": "pass",
+      "test_code": "args ⇐ {strand1 ⇐ \"GGACGGATTCTG\", strand2 ⇐ \"AGGACGGATTCT\"}\nTest ⇐ {𝕊 ·: 9 assert.ShouldEqual args.strand1 Distance args.strand2}"
+    },
+    {
+      "name": "disallow first strand longer",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: \"AATG\" Distance assert._shouldFailWith_ \"strands must be of equal length\" \"AAA\"}"
+    },
+    {
+      "name": "disallow second strand longer",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: \"ATA\" Distance assert._shouldFailWith_ \"strands must be of equal length\" \"AGTG\"}"
+    },
+    {
+      "name": "disallow empty first strand",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: \"\" Distance assert._shouldFailWith_ \"strands must be of equal length\" \"G\"}"
+    },
+    {
+      "name": "disallow empty second strand",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: \"G\" Distance assert._shouldFailWith_ \"strands must be of equal length\" \"\"}"
+    }
+  ]
+}

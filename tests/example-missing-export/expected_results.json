@@ -1,0 +1,5 @@
+{
+  "version": 2,
+  "status": "error",
+  "message": "Error: Field named \"leapyear\" not found\nexample_missing_export_test.bqn:2:\n  ⟨Leap_year⟩ ← •Import \"example_missing_export.bqn\"\n              ^"
+}

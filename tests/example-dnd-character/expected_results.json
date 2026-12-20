@@ -1,0 +1,106 @@
+{
+  "version": 2,
+  "status": "pass",
+  "tests": [
+    {
+      "name": "ability modifier for score 3 is -4",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: ¯4 assert.ShouldEqual Modifier 3}"
+    },
+    {
+      "name": "ability modifier for score 4 is -3",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: ¯3 assert.ShouldEqual Modifier 4}"
+    },
+    {
+      "name": "ability modifier for score 5 is -3",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: ¯3 assert.ShouldEqual Modifier 5}"
+    },
+    {
+      "name": "ability modifier for score 6 is -2",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: ¯2 assert.ShouldEqual Modifier 6}"
+    },
+    {
+      "name": "ability modifier for score 7 is -2",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: ¯2 assert.ShouldEqual Modifier 7}"
+    },
+    {
+      "name": "ability modifier for score 8 is -1",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: ¯1 assert.ShouldEqual Modifier 8}"
+    },
+    {
+      "name": "ability modifier for score 9 is -1",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: ¯1 assert.ShouldEqual Modifier 9}"
+    },
+    {
+      "name": "ability modifier for score 10 is 0",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Modifier 10}"
+    },
+    {
+      "name": "ability modifier for score 11 is 0",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Modifier 11}"
+    },
+    {
+      "name": "ability modifier for score 12 is +1",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Modifier 12}"
+    },
+    {
+      "name": "ability modifier for score 13 is +1",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Modifier 13}"
+    },
+    {
+      "name": "ability modifier for score 14 is +2",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 2 assert.ShouldEqual Modifier 14}"
+    },
+    {
+      "name": "ability modifier for score 15 is +2",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 2 assert.ShouldEqual Modifier 15}"
+    },
+    {
+      "name": "ability modifier for score 16 is +3",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 3 assert.ShouldEqual Modifier 16}"
+    },
+    {
+      "name": "ability modifier for score 17 is +3",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 3 assert.ShouldEqual Modifier 17}"
+    },
+    {
+      "name": "ability modifier for score 18 is +4",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 4 assert.ShouldEqual Modifier 18}"
+    },
+    {
+      "name": "random ability is within range",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 1 assert.ShouldEqual IsScore Ability @}"
+    },
+    {
+      "name": "random character has valid abilities",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·: 1 assert.ShouldEqual ∧´IsScore Abilities Character @}"
+    },
+    {
+      "name": "random character has valid hitpoints",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·:\n  character ← Character @\n  (10+Modifier character.constitution) assert.ShouldEqual character.hitpoints\n}"
+    },
+    {
+      "name": "each ability is only calculated once",
+      "status": "pass",
+      "test_code": "Test ⇐ {𝕊 ·:\n  character ← Character @\n  (Abilities character) assert.ShouldEqual Abilities character\n}"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "status": "fail",
+  "tests": [
+    {
+      "name": "empty matrix",
+      "status": "pass",
+      "test_code": "cells ⇐ 0‿0⥊0\nexpected ⇐ 0‿0⥊0\nTest ⇐ {𝕊 ·: expected assert.ShouldEqual Tick cells}"
+    },
+    {
+      "name": "live cells with zero live neighbors die",
+      "status": "fail",
+      "message": "expected\n    ┌─       \n    ╵ 0 0 0  \n      0 0 0  \n      0 0 0  \n            ┘\n  got\n    ┌─       \n    ╵ 0 0 0  \n      0 1 0  \n      0 0 0  \n            ┘",
+      "test_code": "cells ⇐ [\n  0‿0‿0\n  0‿1‿0\n  0‿0‿0\n]\nexpected ⇐ [\n  0‿0‿0\n  0‿0‿0\n  0‿0‿0\n]\nTest ⇐ {𝕊 ·: expected assert.ShouldEqual Tick cells}"
+    },
+    {
+      "name": "live cells with only one live neighbor die",
+      "status": "fail",
+      "message": "expected\n    ┌─       \n    ╵ 0 0 0  \n      0 0 0  \n      0 0 0  \n            ┘\n  got\n    ┌─       \n    ╵ 0 0 0  \n      0 1 0  \n      0 1 0  \n            ┘",
+      "test_code": "cells ⇐ [\n  0‿0‿0\n  0‿1‿0\n  0‿1‿0\n]\nexpected ⇐ [\n  0‿0‿0\n  0‿0‿0\n  0‿0‿0\n]\nTest ⇐ {𝕊 ·: expected assert.ShouldEqual Tick cells}"
+    },
+    {
+      "name": "live cells with two live neighbors stay alive",
+      "status": "fail",
+      "message": "expected\n    ┌─       \n    ╵ 0 0 0  \n      1 0 1  \n      0 0 0  \n            ┘\n  got\n    ┌─       \n    ╵ 1 0 1  \n      1 0 1  \n      1 0 1  \n            ┘",
+      "test_code": "cells ⇐ [\n  1‿0‿1\n  1‿0‿1\n  1‿0‿1\n]\nexpected ⇐ [\n  0‿0‿0\n  1‿0‿1\n  0‿0‿0\n]\nTest ⇐ {𝕊 ·: expected assert.ShouldEqual Tick cells}"
+    },
+    {
+      "name": "live cells with three live neighbors stay alive",
+      "status": "fail",
+      "message": "expected\n    ┌─       \n    ╵ 0 0 0  \n      1 0 0  \n      1 1 0  \n            ┘\n  got\n    ┌─       \n    ╵ 0 1 0  \n      1 0 0  \n      1 1 0  \n            ┘",
+      "test_code": "cells ⇐ [\n  0‿1‿0\n  1‿0‿0\n  1‿1‿0\n]\nexpected ⇐ [\n  0‿0‿0\n  1‿0‿0\n  1‿1‿0\n]\nTest ⇐ {𝕊 ·: expected assert.ShouldEqual Tick cells}"
+    },
+    {
+      "name": "dead cells with three live neighbors become alive",
+      "status": "fail",
+      "message": "expected\n    ┌─       \n    ╵ 0 0 0  \n      1 1 0  \n      0 0 0  \n            ┘\n  got\n    ┌─       \n    ╵ 1 1 0  \n      0 0 0  \n      1 0 0  \n            ┘",
+      "test_code": "cells ⇐ [\n  1‿1‿0\n  0‿0‿0\n  1‿0‿0\n]\nexpected ⇐ [\n  0‿0‿0\n  1‿1‿0\n  0‿0‿0\n]\nTest ⇐ {𝕊 ·: expected assert.ShouldEqual Tick cells}"
+    },
+    {
+      "name": "live cells with four or more neighbors die",
+      "status": "fail",
+      "message": "expected\n    ┌─       \n    ╵ 1 0 1  \n      0 0 0  \n      1 0 1  \n            ┘\n  got\n    ┌─       \n    ╵ 1 1 1  \n      1 1 1  \n      1 1 1  \n            ┘",
+      "test_code": "cells ⇐ [\n  1‿1‿1\n  1‿1‿1\n  1‿1‿1\n]\nexpected ⇐ [\n  1‿0‿1\n  0‿0‿0\n  1‿0‿1\n]\nTest ⇐ {𝕊 ·: expected assert.ShouldEqual Tick cells}"
+    },
+    {
+      "name": "bigger matrix",
+      "status": "fail",
+      "message": "expected\n    ┌─                 \n    ╵ 1 1 0 1 1 0 0 0  \n      0 0 0 0 0 1 1 0  \n      1 0 1 1 1 1 0 1  \n      1 0 0 0 0 0 0 1  \n      1 1 0 0 1 0 0 1  \n      1 1 0 1 0 0 0 1  \n      1 0 0 0 0 0 0 0  \n      0 0 0 0 0 0 1 1  \n                      ┘\n  got\n    ┌─                 \n    ╵ 1 1 0 1 1 0 0 0  \n      1 0 1 1 0 0 0 0  \n      1 1 1 0 0 1 1 1  \n      0 0 0 0 0 1 1 0  \n      1 0 0 0 1 1 0 0  \n      1 1 0 0 0 1 1 1  \n      0 0 1 0 1 0 0 1  \n      1 0 0 0 0 0 1 1  \n                      ┘",
+      "test_code": "cells ⇐ [\n  1‿1‿0‿1‿1‿0‿0‿0\n  1‿0‿1‿1‿0‿0‿0‿0\n  1‿1‿1‿0‿0‿1‿1‿1\n  0‿0‿0‿0‿0‿1‿1‿0\n  1‿0‿0‿0‿1‿1‿0‿0\n  1‿1‿0‿0‿0‿1‿1‿1\n  0‿0‿1‿0‿1‿0‿0‿1\n  1‿0‿0‿0‿0‿0‿1‿1\n]\nexpected ⇐ [\n  1‿1‿0‿1‿1‿0‿0‿0\n  0‿0‿0‿0‿0‿1‿1‿0\n  1‿0‿1‿1‿1‿1‿0‿1\n  1‿0‿0‿0‿0‿0‿0‿1\n  1‿1‿0‿0‿1‿0‿0‿1\n  1‿1‿0‿1‿0‿0‿0‿1\n  1‿0‿0‿0‿0‿0‿0‿0\n  0‿0‿0‿0‿0‿0‿1‿1\n]\nTest ⇐ {𝕊 ·: expected assert.ShouldEqual Tick cells}"
+    }
+  ]
+}
