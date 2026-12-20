@@ -21,40 +21,46 @@ if [ -z "$1" ] || [ -z "$2" ] || [ -z "$3" ]; then
     exit 1
 fi
 
-slug="$1"
-solution_dir=$(realpath "${2%/}")
-output_dir=$(realpath "${3%/}")
-results_file="${output_dir}/results.json"
-
 # Create the output directory if it doesn't exist
-mkdir -p "${output_dir}"
+mkdir -p "$3"
+
+slug="$1"
+solution_dir=$(realpath "$2")
+output_dir=$(realpath "$3")
+runner_dir=$(dirname "$(realpath "$0")")
+results_file="${output_dir}/results.json"
+test_file="$(echo "${slug}" | tr '-' '_')_test.bqn"
 
 echo "${slug}: testing..."
 
-# Run the tests for the provided implementation file and redirect stdout and
-# stderr to capture it
-test_output=$(false)
-# TODO: substitute "false" with the actual command to run the test:
-# test_output=$(command_to_run_tests 2>&1)
+# Remove any stale results so a crash can't leave old results behind
+rm -f "${results_file}"
 
-# Write the results.json file based on the exit code of the command that was 
-# just executed that tested the implementation file
-if [ $? -eq 0 ]; then
-    jq -n '{version: 1, status: "pass"}' > ${results_file}
+# The test files import "../../unittest.bqn", so run a copy of the solution two
+# folders below a copy of the framework. This also keeps the solution read-only.
+work_dir=$(mktemp -d)
+trap 'rm -rf "${work_dir}"' EXIT
+exercise_dir="${work_dir}/exercises/${slug}"
+mkdir -p "${exercise_dir}"
+cp -R "${solution_dir}/." "${exercise_dir}"
+cp "${runner_dir}/unittest.bqn" "${work_dir}"
+
+# Run the tests, with stdout and stderr in the same file. It has the output of
+# the solution and, if the tests could not run, the error.
+(
+    cd "${exercise_dir}" &&
+    bqn "${runner_dir}/run.bqn" "${exercise_dir}/${test_file}" "${work_dir}/tests.json"
+) > "${work_dir}/output.txt" 2>&1 < /dev/null
+exit_code=$?
+
+if [ "${exit_code}" -eq 0 ] && [ -s "${work_dir}/tests.json" ]; then
+    jq --rawfile output "${work_dir}/output.txt" -f "${runner_dir}/results.jq" \
+        "${work_dir}/tests.json" > "${results_file}"
 else
-    # OPTIONAL: Sanitize the output
-    # In some cases, the test output might be overly verbose, in which case stripping
-    # the unneeded information can be very helpful to the student
-    # sanitized_test_output=$(printf "${test_output}" | sed -n '/Test results:/,$p')
-
-    # OPTIONAL: Manually add colors to the output to help scanning the output for errors
-    # If the test output does not contain colors to help identify failing (or passing)
-    # tests, it can be helpful to manually add colors to the output
-    # colorized_test_output=$(echo "${test_output}" \
-    #      | GREP_COLOR='01;31' grep --color=always -E -e '^(ERROR:.*|.*failed)$|$' \
-    #      | GREP_COLOR='01;32' grep --color=always -E -e '^.*passed$|$')
-
-    jq -n --arg output "${test_output}" '{version: 1, status: "fail", message: $output}' > ${results_file}
+    jq -n --rawfile output "${work_dir}/output.txt" \
+        --arg solution "${exercise_dir}/" --arg runner "${runner_dir}/" \
+        --arg exit_code "${exit_code}" \
+        -f "${runner_dir}/error.jq" > "${results_file}"
 fi
 
 echo "${slug}: done"
