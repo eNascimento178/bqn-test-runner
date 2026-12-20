@@ -2,13 +2,15 @@
 *.bash     text eol=lf
 *.fish     text eol=lf
 *.sh       text eol=lf
+*.bqn      text eol=lf
+*.jq       text eol=lf
 # These are explicitly windows files and should use crlf
 *.bat      text eol=crlf
 *.cmd      text eol=crlf
 *.ps1      text eol=crlf
 
 # Serialisation
-*.json     text
+*.json     text eol=lf
 
 # Text files where line endings should be preserved
 *.patch    -text
