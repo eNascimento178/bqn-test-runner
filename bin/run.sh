@@ -36,26 +36,26 @@ echo "${slug}: testing..."
 # Remove any stale results so a crash can't leave old results behind
 rm -f "${results_file}"
 
-# The test files import "../../unittest.bqn", so run a copy of the solution two
-# folders below a copy of the framework. This also keeps the solution read-only.
+# Run a copy of the solution, so that it stays read-only. The test file imports
+# "unittest.bqn" from its own folder, and gets the version of the runner.
 work_dir=$(mktemp -d)
 trap 'rm -rf "${work_dir}"' EXIT
-exercise_dir="${work_dir}/exercises/${slug}"
-mkdir -p "${exercise_dir}"
+exercise_dir="${work_dir}/${slug}"
+mkdir "${exercise_dir}"
 cp -R "${solution_dir}/." "${exercise_dir}"
-cp "${runner_dir}/unittest.bqn" "${work_dir}"
+cp -f "${runner_dir}/unittest.bqn" "${exercise_dir}"
 
 # Run the tests, with stdout and stderr in the same file. It has the output of
 # the solution and, if the tests could not run, the error.
 (
     cd "${exercise_dir}" &&
-    bqn "${runner_dir}/run.bqn" "${exercise_dir}/${test_file}" "${work_dir}/tests.json"
+    bqn "${runner_dir}/run.bqn" "${exercise_dir}/${test_file}" "${work_dir}/tests.txt"
 ) > "${work_dir}/output.txt" 2>&1 < /dev/null
 exit_code=$?
 
-if [ "${exit_code}" -eq 0 ] && [ -s "${work_dir}/tests.json" ]; then
-    jq --rawfile output "${work_dir}/output.txt" -f "${runner_dir}/results.jq" \
-        "${work_dir}/tests.json" > "${results_file}"
+if [ "${exit_code}" -eq 0 ] && [ -s "${work_dir}/tests.txt" ]; then
+    jq -n --rawfile tests "${work_dir}/tests.txt" --rawfile output "${work_dir}/output.txt" \
+        -f "${runner_dir}/results.jq" > "${results_file}"
 else
     jq -n --rawfile output "${work_dir}/output.txt" \
         --arg solution "${exercise_dir}/" --arg runner "${runner_dir}/" \

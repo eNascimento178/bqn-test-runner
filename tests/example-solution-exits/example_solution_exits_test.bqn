@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Leap_year⟩ ← •Import "example_solution_exits.bqn"
 
 suite ⇐ ⟨

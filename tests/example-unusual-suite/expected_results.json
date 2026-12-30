@@ -1,11 +1,11 @@
 {
-  "version": 2,
+  "version": 3,
   "status": "fail",
   "tests": [
     {
       "name": "a test in several lines, with ⋄ and }",
       "status": "pass",
-      "test_code": "Test ⇐ {𝕊 ·:\n  half ← Half 4\n\n  2 assert.ShouldEqual half\n}"
+      "test_code": "half ← Half 4\n\n2 assert.ShouldEqual half"
     },
     {
       "name": "runs even with the ignore flag",
@@ -17,12 +17,12 @@
       "name": "a string with \" and a \\ and '{'",
       "status": "error",
       "message": "not an \"even\" number",
-      "test_code": "brackets ⇐ \"}⟩\"∾'}'\nTest ⇐ {𝕊 ·: brackets assert.ShouldEqual Half 3}"
+      "test_code": "brackets ⇐ \"}⟩\"∾'}'\nbrackets assert.ShouldEqual Half 3"
     },
     {
       "name": "the error is expected",
       "status": "pass",
-      "test_code": "Test ⇐ {𝕊 ·: Half assert._shouldFailWith_ \"not an \"\"even\"\" number\" 3}"
+      "test_code": "Half assert._shouldFailWith_ \"not an \"\"even\"\" number\" 3"
     }
   ]
 }

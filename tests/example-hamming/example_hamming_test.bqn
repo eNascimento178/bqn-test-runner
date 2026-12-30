@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Distance⟩ ← •Import "example_hamming.bqn"
 
 suite ⇐ ⟨

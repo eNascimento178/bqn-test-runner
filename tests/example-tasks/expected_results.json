@@ -1,0 +1,60 @@
+{
+  "version": 3,
+  "status": "fail",
+  "tests": [
+    {
+      "name": "Store the expected baking time: the expected baking time",
+      "status": "pass",
+      "task_id": 1,
+      "test_code": "40 assert.ShouldEqual expected_bake_time"
+    },
+    {
+      "name": "Calculate the time that is left: after 30 minutes",
+      "status": "pass",
+      "task_id": 2,
+      "test_code": "10 assert.ShouldEqual Remaining_time 30"
+    },
+    {
+      "name": "Calculate the time that is left: after 40 minutes",
+      "status": "pass",
+      "task_id": 2,
+      "test_code": "0 assert.ShouldEqual Remaining_time 40"
+    },
+    {
+      "name": "Calculate the time that is left: after 15 minutes",
+      "status": "pass",
+      "task_id": 2,
+      "test_code": "25 assert.ShouldEqual Remaining_time 15"
+    },
+    {
+      "name": "Calculate the preparation time: three layers",
+      "status": "fail",
+      "message": "expected 6, got 9",
+      "task_id": 3,
+      "test_code": "6 assert.ShouldEqual Preparation_time 3",
+      "output": "tab: \t quote: \" slash: \\ separators: \u001e\u001f"
+    },
+    {
+      "name": "Calculate the preparation time: one layer",
+      "status": "fail",
+      "message": "expected 2, got 3",
+      "task_id": 3,
+      "test_code": "2 assert.ShouldEqual Preparation_time 1",
+      "output": "tab: \t quote: \" slash: \\ separators: \u001e\u001f"
+    },
+    {
+      "name": "Calculate the total working time: three layers, 20 minutes in the oven",
+      "status": "error",
+      "message": "Please implement Total_time",
+      "task_id": 4,
+      "test_code": "26 assert.ShouldEqual 3 Total_time 20"
+    },
+    {
+      "name": "Calculate the total working time: one layer, 30 minutes in the oven",
+      "status": "error",
+      "message": "Please implement Total_time",
+      "task_id": 4,
+      "test_code": "32 assert.ShouldEqual 1 Total_time 30"
+    }
+  ]
+}

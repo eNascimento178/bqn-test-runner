@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Half⟩ ← •Import "example_unusual_suite.bqn"
 
 # suite ⇐ ⟨ in a comment, and brackets in strings, do not confuse the runner: {
