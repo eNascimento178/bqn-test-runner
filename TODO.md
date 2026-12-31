@@ -1,7 +1,5 @@
 # TODO
 
-- [ ] Build the Docker image and run `./bin/run-in-docker.sh` and `./bin/run-tests-in-docker.sh` again: since `json.bqn` was removed, the tests have only run in WSL.
-- [ ] Propose that BQN-unittest exports `Describe`, which gives the status and the message of an outcome. [`bin/run.bqn`](bin/run.bqn) could use it, instead of cutting the message out of the text of `Report`.
 - [ ] When the framework changes, copy it here too. Every exercise of the track should have the same version.
 
 ## Decisions

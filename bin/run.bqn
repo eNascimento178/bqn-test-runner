@@ -5,7 +5,7 @@
 # and `us` is between its fields: name, status, message, task and code.
 # Before each test it prints `marker`, so that run.sh can tell which test printed what.
 
-⟨RunSuite, Report⟩ ← •Import "unittest.bqn"
+⟨RunSuite⟩ ← •Import "unittest.bqn"
 
 lf     ← @+10
 rs     ← @+30                           # record separator
@@ -47,13 +47,9 @@ SuiteCode ← {𝕊 source:
 # ---- Run ----
 
 # Test, its code and its result -> the text for results.jq
-# The message is the one in the report of the framework
-Record ← {𝕊 ⟨test,code,description‿outcome⟩:
-  lines   ← Report ⋈""‿outcome          # "... status", the message with 2 spaces before it, the totals
-  ends    ← /lines=lf
-  message ← (3+⊑ends)↓(¯2⊑¯1‿¯1∾ends)↑lines
-  task    ← {•Fmt 𝕩.task}⎊"" test
-  rs∾1↓∾us⊸∾¨{(¬𝕩∊rs‿us)/𝕩}¨⟨description,⊑outcome,message,task,code⟩
+Record ← {𝕊 ⟨test,code,description‿status‿message⟩:
+  task ← {•Fmt 𝕩.task}⎊"" test
+  rs∾1↓∾us⊸∾¨{(¬𝕩∊rs‿us)/𝕩}¨⟨description,status,message,task,code⟩
 }
 
 path‿target ← •args

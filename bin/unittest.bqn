@@ -15,7 +15,7 @@
 # ---- Helpers ----
 
 lf       ← @+10
-TextRepr ← •Repr⎊•Fmt                   # •Repr gives an error on functions and namespaces
+TextRepr ← •Repr⎊•Fmt                       # •Repr gives an error on functions and namespaces
 Text     ← {∧´2=•Type¨⥊𝕩 ? ⥊𝕩 ; TextRepr 𝕩} # `!` accepts any value as its message
 
 # A value as •Fmt draws it, below the current line and indented
@@ -65,22 +65,22 @@ assert ← {
 
 # ---- Run ----
 
-# Test -> description‿outcome. With 1 as 𝕨, it runs the test even if it has the ignore flag
+# Test -> description‿status‿message. With 1 as 𝕨, it runs the test even if it has the ignore flag
 RunTest ← {
   𝕊 test: 0 𝕊 test ;
   all 𝕊 test:
   Run     ← {𝕊 ·: test.Test @}⎊{𝕊 ·: Error •CurrentError @}
-  Valid   ← {Describe 𝕩 ⋄ 𝕩}⎊(Error "Test has to give an outcome, from one of the checks in assert")
+  Valid   ← Describe⎊{𝕊 ·: Describe Error "Test has to give an outcome, from one of the checks in assert"}
   ignore  ← {𝕩.ignore}⎊0 test
   outcome ← {
     ¬∨´ignore⊸≡¨0‿1 ? Error "ignore has to be a boolean value" ;
     ignore>all       ? ignored ;
-    Valid Run @
+    Run @
   }
-  ⟨{𝕩.description}⎊"no description" test, outcome⟩
+  (<{𝕩.description}⎊"no description" test) ∾ Valid outcome
 }
 
-# List of tests -> results: a list of description‿outcome. With 1 as 𝕨, it runs the ignored tests too
+# List of tests -> results: a list of description‿status‿message. With 1 as 𝕨, it runs the ignored tests too
 RunSuite ← {
   𝕊 suite: 0 𝕊 suite ;
   all 𝕊 suite:
@@ -92,11 +92,10 @@ RunSuite ← {
 # Results -> text: one line for each test and one for each message, and the totals
 Report ← {𝕊 results:
   width   ← 3+⌈´≠∘⊑¨results
-  lines   ← {𝕊 description‿outcome:
-    status‿message ← Describe outcome
+  lines   ← {𝕊 description‿status‿message:
     ∾⟨description,' '∾(width-≠description)⥊'.'," ",status,lf,{0=≠message ? "" ; ∾⟨"  ",message,lf⟩}⟩
   }¨results
-  statuses ← {𝕊 description‿outcome: ⊑Describe outcome}¨results
+  statuses ← 1⊑¨results
   Count    ← {(•Fmt +´𝕩⊸≡¨statuses)∾" "∾𝕩}
   ∾lines∾⟨Count "pass",", ",Count "fail",", ",Count "error",", ",Count "ignored",lf⟩
 }
@@ -114,7 +113,7 @@ Main ← {𝕊 args:
   all     ← 1<≠args
   results ← all RunSuite file.suite
   •Out Report results
-  •Exit ∨´{𝕊 description‿outcome: ∨´(⊑outcome)⊸≡¨"fail"‿"error"}¨results
+  •Exit ∨´(1⊑¨results)∊"fail"‿"error"
 }
 
 Main⍟(0<≠) •args     # there are no arguments when a test file imports this one

@@ -8,7 +8,7 @@ The Docker image to automatically run tests on BQN solutions submitted to [Exerc
 |---|---|
 | [`bin/run.sh`](bin/run.sh) | Copies the solution to a temporary folder, runs the tests there and writes `results.json` |
 | [`bin/run.bqn`](bin/run.bqn) | Runs each test of the suite, takes its code from the test file, and writes the results as text |
-| [`bin/unittest.bqn`](bin/unittest.bqn) | The test framework, an unchanged copy from [BQN-unittest] at commit `8c9b760` |
+| [`bin/unittest.bqn`](bin/unittest.bqn) | The test framework, an unchanged copy from [BQN-unittest] at commit `494cf19` |
 | [`bin/results.jq`](bin/results.jq) | Makes the JSON, with what each test printed and the overall status |
 | [`bin/error.jq`](bin/error.jq) | Makes the result when the tests could not run, such as after a syntax error |
 
