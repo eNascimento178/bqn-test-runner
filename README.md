@@ -13,7 +13,18 @@ The Docker image to automatically run tests on BQN solutions submitted to [Exerc
 | [`bin/results.jq`](bin/results.jq) | Makes the JSON, with what each test printed and the overall status |
 | [`bin/error.jq`](bin/error.jq) | Makes the result when the tests could not run, such as after a syntax error |
 
-The results follow version 3 of the [test runner interface][interface].
+The results follow the [test runner interface][interface]. Instead of a `version`, every `results.json` lists the features of the runner, also when the tests could not run:
+
+```json
+"features": {
+  "tests": ["results_per_test", "task_ids"]
+}
+```
+
+| Feature | Meaning |
+|---|---|
+| `tests.results_per_test` | `results.json` has a result for each test |
+| `tests.task_ids` | Tests with a field `task ⇐ n` have a `task_id`, which links them to a task |
 
 For the exercise `two-fer`, the solution folder has to have `two_fer_test.bqn` and the solution that it imports.
 The test file imports the framework from `"unittest.bqn"`, and exports its tests as `suite ⇐ ⟨…⟩`.

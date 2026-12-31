@@ -21,7 +21,7 @@ def truncated:
     + (if $text != "" then {output: $text} else {} end)
   )
 | {
-    version: 3,
+    features: {tests: ["results_per_test", "task_ids"]},
     status: (if all(.[]; .status == "pass") then "pass" else "fail" end),
     tests: .
   }

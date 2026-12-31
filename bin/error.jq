@@ -13,7 +13,7 @@ def without($text): split($text) | join("");
   | rtrimstr("\n")
 ) as $text
 | {
-    version: 3,
+    features: {tests: ["results_per_test", "task_ids"]},
     status: "error",
     message: (
       [$text[:16000]]

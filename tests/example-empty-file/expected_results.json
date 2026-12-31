@@ -1,5 +1,10 @@
 {
-  "version": 3,
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
   "status": "error",
   "message": "Error: Empty program\nexample_empty_file_test.bqn:2:\n  ⟨Leap_year⟩ ← •Import \"example_empty_file.bqn\"\n                ^^^^^^^"
 }
