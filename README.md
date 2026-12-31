@@ -21,7 +21,7 @@ The runner puts its own copy of the framework next to it, also when the solution
 
 Only `jq` writes JSON. `run.bqn` gives it plain text, with the control characters `@+30` before each test and `@+31` between its fields: name, status, message, task and code.
 
-BQN cannot show the source of a function, so the runner takes the `test_code` of each test from the text of the test file. For this, each test has to be between a line `  {` and a line `  }`, both with exactly two spaces before the bracket, and its fields have four:
+BQN cannot show the source of a function, so the runner takes the `test_code` of each test from the text of the test file. For this, the suite has to be between a line `suite ⇐ ⟨` and a line `⟩`. Inside it, each test has to be between a line `  {` and a line `  }`, both with exactly two spaces before the bracket, and its fields have four. The lines outside the suite, such as helpers, can have any layout:
 
 ```
 suite ⇐ ⟨

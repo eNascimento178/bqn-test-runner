@@ -1,0 +1,16 @@
+{
+  "version": 3,
+  "status": "pass",
+  "tests": [
+    {
+      "name": "double a number",
+      "status": "pass",
+      "test_code": "6 assert.ShouldEqual Double 3"
+    },
+    {
+      "name": "double twice with the helper",
+      "status": "pass",
+      "test_code": "12 assert.ShouldEqual Quadruple 3"
+    }
+  ]
+}
