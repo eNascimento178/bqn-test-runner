@@ -8,7 +8,7 @@
 
 The results need the `test_code` of each test. It is required for concept exercises, whose tests students cannot see.
 
-CBQN cannot show the source of a function: `•Fmt` gives `(function block)` and `•Repr` gives an error. So `run.bqn` reads the test file as text and relies on its layout, which the test generator and `bin/test` of the track check. The other options were:
+CBQN cannot show the source of a function: `•Fmt` gives `(function block)` and `•Repr` gives an error. So [`test_code.bqn`](bin/test_code.bqn) reads the test file as text and relies on its layout, which the test generator and `bin/test` of the track check. The other options were:
 
 - the code in the test as a field, such as `code ⇐ "4 assert.ShouldEqual Square 3"`: each test would have its code twice, and the two can differ;
 - tests that are strings, run with `•BQN`: the names that they use would have to be passed in, and the test files would be harder to read;
